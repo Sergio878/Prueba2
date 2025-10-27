@@ -1,5 +1,7 @@
 package es.upm.aled.person;
 
+import java.util.Scanner;
+
 public class Person {
 	private String nombre;
 	private int edad;
@@ -90,7 +92,49 @@ public class Person {
 				+ ", altura=" + altura + "]";
 	}
 	
-	
+	public static void main(String[] args) {
+		/*
+		 * Scanner sc=new Scanner(System.in);
+		System.out.println("Introduzca el nombre del paciente: ");
+		String s= sc.next();
+		System.out.println("Introduzca la edad del paciente: ");
+		int edad=sc.nextInt();
+		System.out.println("Introduzca el sexo del paciente: ");
+		String sexo= sc.next();
+		System.out.println("Introduzca el peso del paciente: ");
+		double peso=sc.nextDouble();
+		System.out.println("Introduzca la altura del paciente: ");
+		double altura= sc.nextDouble();
+		System.out.println("Introduzca el DNI del paciente: ");
+		
+		sc.close();
+		 */
+		
+		
+		Person p1=new Person("Pepe", 17, Sexo.HOMBRE);
+		p1.setAltura(1.70);
+		p1.setPeso(74.6);
+		DNI d= new DNI(50157511, 'A');
+		Person p2= new Person("Elvira", 50, Sexo.MUJER, 78.3, 2, d);
+		Person p3= new Person();
+		p3.setNombre("Belén");
+		p3.setEdad(60);
+		p3.setSexo(Sexo.MUJER);
+		p3.setPeso(95.0);
+		p3.setAltura(1.75);
+		String si=Peso.SOBREPESO.toString();
+		System.out.println("¿Está " + p3.getNombre() + " en su peso ideal? " 
+				+ p3.evaluateweight());
+		System.out.println("¿Cuáles de ellas son mayores de edad? ");
+			if(p1.isAdult()) {
+				System.out.println(p1.getNombre());
+			} if(p2.isAdult()) {
+				System.out.println(p2.getNombre());
+			} if(p3.isAdult()) {
+				System.out.println(p3.getNombre());
+			}
+		System.out.println("El segundo paciente es: " + p2.toString());
+	}
 	
 	
 	
